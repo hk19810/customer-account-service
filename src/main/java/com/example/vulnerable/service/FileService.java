@@ -36,8 +36,12 @@ public class FileService {
     // VULNERABILITY: Arbitrary file write
     public String writeFile(String filename, String content) {
         try {
-            // VULNERABILITY: No validation of filename or path
-            FileWriter writer = new FileWriter("/tmp/" + filename);
+            File base = new File("/tmp").getCanonicalFile();
+            File file = new File(base, filename).getCanonicalFile();
+            if (file.equals(base) || !file.toPath().startsWith(base.toPath())) {
+                throw new IOException("Invalid file name: " + filename);
+            }
+            FileWriter writer = new FileWriter(file);
             writer.write(content);
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
