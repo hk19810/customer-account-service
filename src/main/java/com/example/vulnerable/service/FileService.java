@@ -91,8 +91,12 @@ public class FileService {
 
         java.util.zip.ZipEntry zipEntry = zis.getNextEntry();
         while (zipEntry != null) {
-            // VULNERABILITY: No validation of zip entry path
+            // Validate zip entry path to prevent Zip Slip (path traversal)
+            File destDir = new File(destDirectory).getCanonicalFile();
             File newFile = new File(destDirectory + File.separator + zipEntry.getName());
+            if (!newFile.getCanonicalPath().startsWith(destDir.getPath() + File.separator)) {
+                throw new IOException("Zip entry is outside of the target directory: " + zipEntry.getName());
+            }
             new File(newFile.getParent()).mkdirs();
             FileOutputStream fos = new FileOutputStream(newFile);
 
