@@ -40,6 +40,7 @@ public class FileService {
             FileWriter writer = new FileWriter("/tmp/" + filename);
             writer.write(content);
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
             DocumentBuilder builder = factory.newDocumentBuilder();
 
             // Reading XML from file (in real apps this often comes from user input)
