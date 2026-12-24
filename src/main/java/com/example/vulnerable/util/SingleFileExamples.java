@@ -14,6 +14,7 @@ import com.fasterxml.jackson.databind.deser.DefaultDeserializationContext;
 import com.fasterxml.jackson.databind.ext.NioPathDeserializer;
 
 import org.postgresql.util.internal.PgBufferedOutputStream;
+import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.Constructor;
 import javax.xml.datatype.Duration;
@@ -75,7 +76,7 @@ public final class SingleFileExamples {
     }
 
     public Settings readSettings(String yaml) {
-        Yaml parser = new Yaml(new Constructor(Settings.class));
+        Yaml parser = new Yaml(new Constructor(Settings.class, new LoaderOptions()));
         return parser.load(yaml);
     }
 
