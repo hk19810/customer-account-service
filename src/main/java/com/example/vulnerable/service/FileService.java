@@ -20,9 +20,12 @@ public class FileService {
     @Autowired
     private XmlParser xmlParser;
 
-    // VULNERABILITY: Path Traversal
     public String readFile(String filename) throws IOException {
-        File file = new File("/tmp/" + filename);  // No path validation
+        File base = new File("/tmp").getCanonicalFile();
+        File file = new File(base, filename).getCanonicalFile();
+        if (file.equals(base) || !file.toPath().startsWith(base.toPath())) {
+            throw new IOException("Invalid file name: " + filename);
+        }
         BufferedReader reader = new BufferedReader(new FileReader(file));
         StringBuilder content = new StringBuilder();
         String line;
